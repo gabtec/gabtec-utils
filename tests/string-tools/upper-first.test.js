@@ -1,14 +1,15 @@
-import { expect } from "chai";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
 import { upperFirst } from "../../lib/index.js";
 
 describe("String Tools:: #upperFirst Test Suite", () => {
-  context("# Happy Path", () => {
+  describe("# Happy Path", () => {
     it("should return the srcString with 1st letter UpperCase", () => {
       const srcString = "someword";
       const outString = "Someword";
       const result = upperFirst(srcString);
 
-      expect(result).to.be.eql(outString);
+      assert.strictEqual(result, outString);
     });
 
     it("should return the srcSetence with 1st letter UpperCase", () => {
@@ -16,7 +17,7 @@ describe("String Tools:: #upperFirst Test Suite", () => {
       const outString = "Some word";
       const result = upperFirst(srcString);
 
-      expect(result).to.be.eql(outString);
+      assert.strictEqual(result, outString);
     });
 
     it("should return untouched, if string is number", () => {
@@ -24,7 +25,7 @@ describe("String Tools:: #upperFirst Test Suite", () => {
       const outString = "1234567890";
       const result = upperFirst(srcString);
 
-      expect(result).to.be.eql(outString);
+      assert.strictEqual(result, outString);
     });
 
     it("should return the srcString untouched, if already upperFirst", () => {
@@ -32,18 +33,18 @@ describe("String Tools:: #upperFirst Test Suite", () => {
       const outString = "Smallwrd.";
       const result = upperFirst(srcString);
 
-      expect(result).to.be.eql(outString);
+      assert.strictEqual(result, outString);
     });
   });
 
-  context("# Errors Path", () => {
+  describe("# Errors Path", () => {
     it("should throw error if arg[0] not a string", () => {
       const srcString = 12345;
       const outString = "Param must be a string.";
 
-      expect(() => {
+      assert.throws(() => {
         upperFirst(srcString);
-      }).to.throw(outString);
+      }, { message: outString });
     });
   });
 });

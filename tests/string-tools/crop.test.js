@@ -1,14 +1,15 @@
-import { expect } from "chai";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
 import { crop } from "../../lib/index.js";
 
 describe("String Tools:: #crop Test Suite", () => {
-  context("# Happy Path", () => {
+  describe("# Happy Path", () => {
     it("should return the srcString cropped", () => {
       const srcString = "this is a very long sentence.";
       const outString = "this is a ve...";
       const result = crop(srcString, 12);
 
-      expect(result).to.be.eql(outString);
+      assert.strictEqual(result, outString);
     });
 
     it("should not cast numbers, and crop ok", () => {
@@ -16,7 +17,7 @@ describe("String Tools:: #crop Test Suite", () => {
       const outString = "12345...";
       const result = crop(srcString, 5);
 
-      expect(result).to.be.eql(outString);
+      assert.strictEqual(result, outString);
     });
 
     it("should return the srcString untouched", () => {
@@ -24,36 +25,36 @@ describe("String Tools:: #crop Test Suite", () => {
       const outString = "smallwrd.";
       const result = crop(srcString, 10);
 
-      expect(result).to.be.eql(outString);
+      assert.strictEqual(result, outString);
     });
   });
 
-  context("# Errors Path", () => {
+  describe("# Errors Path", () => {
     it("should throw error if arg[0] not a string", () => {
       const srcString = 12345;
       const outString = "First param must be a string.";
 
-      expect(() => {
+      assert.throws(() => {
         crop(srcString, 12);
-      }).to.throw(outString);
+      }, { message: outString });
     });
 
     it("should throw error if arg[1] not a number", () => {
       const srcString = "this is a very long sentence.";
       const outString = "Second param must be a number.";
 
-      expect(() => {
+      assert.throws(() => {
         crop(srcString, "not a number");
-      }).to.throw(outString);
+      }, { message: outString });
     });
 
     it("should not cast arg[1] to number", () => {
       const srcString = "this is a very long sentence.";
       const outString = "Second param must be a number.";
 
-      expect(() => {
+      assert.throws(() => {
         crop(srcString, "5");
-      }).to.throw(outString);
+      }, { message: outString });
     });
   });
 });
