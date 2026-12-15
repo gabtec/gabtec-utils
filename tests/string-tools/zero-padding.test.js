@@ -1,14 +1,15 @@
-import { expect } from "chai";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
 import { zeroPadding } from "../../lib/index.js";
 
 describe("String Tools:: #zeroPadding() Test Suite", () => {
-  context("# Happy Path", () => {
+  describe("# Happy Path", () => {
     it("should return '01' if input 1", () => {
       const input = 1;
       const output = "01";
       const result = zeroPadding(input);
 
-      expect(result).to.be.eql(output);
+      assert.strictEqual(result, output);
     });
 
     it("should return '01' if input '1'", () => {
@@ -16,7 +17,7 @@ describe("String Tools:: #zeroPadding() Test Suite", () => {
       const output = "01";
       const result = zeroPadding(input);
 
-      expect(result).to.be.eql(output);
+      assert.strictEqual(result, output);
     });
 
     it("should return '01' if input '01", () => {
@@ -24,9 +25,9 @@ describe("String Tools:: #zeroPadding() Test Suite", () => {
       const output = "01";
       const result = zeroPadding(input);
 
-      expect(result).to.be.eql(output);
+      assert.strictEqual(result, output);
     });
   });
 
-  context("# Errors Path", () => {});
+  describe("# Errors Path", () => {});
 });

@@ -9,7 +9,7 @@ The docs are a work in progress, for now.
 Mainly this lib provides usefull validation functions, for portuguese applications.
 
 ## Installation
-Requires nodejs version >= 16
+Requires nodejs version >= 18.13
 
 ```javascript
 npm i gabtec-utils
